@@ -1,4 +1,6 @@
 import csv
+import runpy
+import sys
 from datetime import date
 
 import pytest
@@ -121,3 +123,15 @@ def test_cli_errors(tmp_path, capsys):
 def test_course_filter_not_sql(store):
     store.add("A", "one", "2027-01-01")
     assert store.list(course="A' OR 1=1 --") == []
+
+
+def test_module_entrypoint(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["coursework-tracker", "--db", str(tmp_path / "module.db"), "summary"],
+    )
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_module("coursework_tracker", run_name="__main__")
+    assert exc.value.code == 0
+    assert "total: 0" in capsys.readouterr().out
