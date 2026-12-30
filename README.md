@@ -83,10 +83,9 @@ uv pip install --python .install-check/bin/python dist/coursework_tracker-0.1.0-
 Windows 将 Python 路径替换为 `.install-check/Scripts/python.exe`，安装后的
 命令位于相邻 Scripts 目录。无须 Docker、PyPI 或在线数据库。
 
-## 局限与工具说明
+## 局限
 
 目前没有删除、批量导入和修改截止日期功能，也没有跨设备同步。CSV 导出
-不等同于数据库备份。命令行与数据库层由 Codex 辅助设计、实现与测试；
-学生需阅读并理解代码后使用，工具验证不等同于学生已完成人工审阅。
+不等同于数据库备份。
 
 MIT License，见 LICENSE。没有复制第三次作业的业务代码。
